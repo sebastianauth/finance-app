@@ -1,0 +1,40 @@
+<main>
+  <h1>Wealth Overview</h1>
+
+  <p *ngIf="loading" role="status">Loading wealth data...</p>
+  <p *ngIf="error" role="alert">Wealth data is currently unavailable.</p>
+  <p *ngIf="!loading && !error && entries.length === 0">No wealth data is available.</p>
+
+  <section *ngIf="!loading && !error && entries.length > 0">
+    <h2>Data</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Wealth observations</caption>
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entry of entries">
+            <td>{{ formatDate(entry.date) }}</td>
+            <td>{{ formatAmount(entry.amount) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Chart</h2>
+    <figure>
+      <svg viewBox="0 0 800 320" role="img" aria-labelledby="wealth-chart-title wealth-chart-desc">
+        <title id="wealth-chart-title">Wealth over time</title>
+        <desc id="wealth-chart-desc">Line chart showing wealth amount by date and a linear trend line.</desc>
+        <line x1="50" y1="270" x2="750" y2="270" class="axis"/>
+        <line x1="50" y1="40" x2="50" y2="270" class="axis"/>
+        <text x="50" y="292" class="axis-label">{{ formatAmount(chartMinimum.toString()) }}</text>
+        <text x="750" y="292" text-anchor="end" class="axis-label">{{ formatAmount(chartMaximum.toString()) }}</text>
+        <polyline [attr.points]="chartPoints" class="wealth-line"/>
+        <polyline [attr.points]="trendPoints" class="trend-line"/>
+      </svg>
+      <figcaption>Amount (EUR) by date; dashed line is the trend.</figcaption>
+    </figure>
+  </section>
+</main>
