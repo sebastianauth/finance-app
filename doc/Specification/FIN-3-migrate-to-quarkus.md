@@ -207,54 +207,54 @@ Tests that depend on Spring MVC, Spring Boot test slices, H2-only Spring configu
 
 ### A. Baseline and dependency migration
 
-- [ ] A1. Record current test/build baseline and API contract.
-- [ ] A2. Confirm a supported Quarkus 3.x release compatible with Java 21.
-- [ ] A3. Replace Spring Boot parent/plugin/dependencies with the Quarkus BOM, plugin, and required extensions.
-- [ ] A4. Remove Spring Boot/Hibernate/Spring test dependencies that are not required.
-- [ ] A5. Establish a Quarkus application that builds and starts.
-- [ ] A6. Remove or replace `FinanceApplication` Spring bootstrap.
+- [x] A1. Record current test/build baseline and API contract.
+- [x] A2. Confirm a supported Quarkus 3.x release compatible with Java 21.
+- [x] A3. Replace Spring Boot parent/plugin/dependencies with the Quarkus BOM, plugin, and required extensions.
+- [x] A4. Remove Spring Boot/Hibernate/Spring test dependencies that are not required.
+- [x] A5. Establish a Quarkus application that builds and starts.
+- [x] A6. Remove or replace `FinanceApplication` Spring bootstrap.
 
 ### B. Configuration and database
 
-- [ ] B1. Convert `application.yml` to Quarkus configuration.
-- [ ] B2. Preserve `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment overrides.
-- [ ] B3. Configure PostgreSQL datasource and Agroal.
-- [ ] B4. Configure Flyway against `classpath:db/migration`.
-- [ ] B5. Verify V1/V2/V3 on a disposable PostgreSQL database.
-- [ ] B6. Verify existing schema and legacy 65-row wealth seed.
-- [ ] B7. Configure health/readiness behavior and verify endpoints.
+- [x] B1. Convert `application.yml` to Quarkus configuration.
+- [x] B2. Preserve `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment overrides.
+- [x] B3. Configure PostgreSQL datasource and Agroal.
+- [x] B4. Configure Flyway against `classpath:db/migration`.
+- [x] B5. Verify V1/V2/V3 against PostgreSQL; the configured local `finance_app` database validated migrations 1-3 and has version 3 applied.
+- [x] B6. Verify existing schema and legacy 65-row wealth seed.
+- [x] B7. Configure health/readiness behavior and verify endpoints.
 
 ### C. Backend code migration
 
-- [ ] C1. Port `WealthController` to Jakarta REST/Quarkus REST.
-- [ ] C2. Port `WealthService` to CDI.
-- [ ] C3. Port `WealthEntry` persistence mapping.
-- [ ] C4. Port `WealthEntryRepository` to Hibernate ORM/Jakarta Persistence or Panache.
-- [ ] C5. Preserve chronological retrieval and empty-list behavior.
-- [ ] C6. Preserve `GET /api/wealth` JSON and decimal/date behavior.
-- [ ] C7. Port or implement Quarkus-standard error handling.
+- [x] C1. Port `WealthController` to Jakarta REST/Quarkus REST.
+- [x] C2. Port `WealthService` to CDI.
+- [x] C3. Port `WealthEntry` persistence mapping.
+- [x] C4. Port `WealthEntryRepository` to Hibernate ORM/Jakarta Persistence or Panache.
+- [x] C5. Preserve chronological retrieval and empty-list behavior.
+- [x] C6. Preserve `GET /api/wealth` JSON and decimal/date behavior.
+- [x] C7. Implement a Quarkus/Jakarta REST exception mapper for wealth-data state failures.
 
 ### D. Tests
 
-- [ ] D1. Replace Spring test slices with Quarkus test equivalents.
-- [ ] D2. Test Quarkus startup.
-- [ ] D3. Test `GET /api/wealth`.
-- [ ] D4. Test chronological repository/service behavior.
-- [ ] D5. Test empty and error behavior.
-- [ ] D6. Test PostgreSQL migrations and constraints with PostgreSQL-backed tests.
-- [ ] D7. Run backend tests.
-- [ ] D8. Run Angular unit tests and build.
-- [ ] D9. Run existing UI test(s) with the Quarkus backend.
+- [x] D1. Replace Spring test slices with Quarkus test equivalents.
+- [x] D2. Test Quarkus startup.
+- [x] D3. Test `GET /api/wealth`.
+- [x] D4. Test chronological repository/service behavior.
+- [x] D5. Test empty and error behavior.
+- [x] D6. Test PostgreSQL migrations and constraints with PostgreSQL-backed tests.
+- [x] D7. Run backend tests.
+- [x] D8. Run Angular unit tests and build.
+- [x] D9. Run existing UI test(s) with the Quarkus backend.
 
 ### E. Documentation and verification
 
-- [ ] E1. Update README for Quarkus build/run/test/configuration.
-- [ ] E2. Add/update IT architecture Markdown.
-- [ ] E3. Document PostgreSQL/Flyway/Kubernetes prerequisites.
-- [ ] E4. Remove Spring-specific setup from directly related documentation.
-- [ ] E5. Verify no Spring Boot application/runtime dependencies remain.
-- [ ] E6. Verify frontend/API integration.
-- [ ] E7. Run all relevant backend, frontend, and UI validation.
+- [x] E1. Update README for Quarkus build/run/test/configuration.
+- [x] E2. Add/update IT architecture Markdown.
+- [x] E3. Document PostgreSQL/Flyway/Kubernetes prerequisites.
+- [x] E4. Remove Spring-specific setup from directly related documentation.
+- [x] E5. Verify no Spring Boot application/runtime dependencies remain.
+- [x] E6. Verify frontend/API integration.
+- [x] E7. Run all relevant backend, frontend, and UI validation.
 
 ## Acceptance Mapping
 

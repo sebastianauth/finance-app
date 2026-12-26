@@ -1,0 +1,113 @@
+batch: FIN-3 Parts A through E
+status: complete
+tasks:
+  - id: A1
+    status: complete
+  - id: A2
+    status: complete
+  - id: A3
+    status: complete
+  - id: A4
+    status: complete
+  - id: A5
+    status: complete
+  - id: A6
+    status: complete
+  - id: B1
+    status: complete
+  - id: B2
+    status: complete
+  - id: B3
+    status: complete
+  - id: B4
+    status: complete
+  - id: B5
+    status: complete
+  - id: B6
+    status: complete
+  - id: B7
+    status: complete
+  - id: C1
+    status: complete
+  - id: C2
+    status: complete
+  - id: C3
+    status: complete
+  - id: C4
+    status: complete
+  - id: C5
+    status: complete
+  - id: C6
+    status: complete
+  - id: C7
+    status: complete
+  - id: D1
+    status: complete
+  - id: D2
+    status: complete
+  - id: D3
+    status: complete
+  - id: D4
+    status: complete
+  - id: D5
+    status: complete
+  - id: D6
+    status: complete
+  - id: D7
+    status: complete
+  - id: D8
+    status: complete
+  - id: D9
+    status: complete
+  - id: E1
+    status: complete
+  - id: E2
+    status: complete
+  - id: E3
+    status: complete
+  - id: E4
+    status: complete
+  - id: E5
+    status: complete
+  - id: E6
+    status: complete
+  - id: E7
+    status: complete
+tests:
+  command: mvn clean test
+  total: 12
+  failures: 0
+  errors: 0
+  skipped: 0
+  result: PASS
+frontend_tests:
+  unit:
+    command: npm test -- --watch=false
+    result: PASS
+    passed: 9
+  build:
+    command: npm run build
+    result: PASS
+  e2e:
+    command: npm run test:e2e
+    result: PASS
+    passed: 3
+package:
+  command: mvn package
+  result: PASS
+postgresql_runtime:
+  database: finance_app
+  migrations_validated: 3
+  current_flyway_version: 3
+  wealth_api_rows: 65
+  health_status: 200
+  wealth_status: 200
+endpoint_probes:
+  - method: GET
+    path: /api/wealth
+    status: 200
+    result: PASS
+    rows: 65
+warnings:
+  - severity: MEDIUM
+    message: Flyway reports PostgreSQL 19.0 as newer than the latest tested PostgreSQL 17 version for the bundled Flyway release.

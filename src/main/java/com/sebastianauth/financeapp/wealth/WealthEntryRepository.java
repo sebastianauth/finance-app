@@ -1,11 +1,15 @@
 package com.sebastianauth.financeapp.wealth;
 
-import org.springframework.data.jpa.repository.JpaRepository;
+import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
+import jakarta.enterprise.context.ApplicationScoped;
 
 import java.util.List;
 import java.util.UUID;
 
-public interface WealthEntryRepository extends JpaRepository<WealthEntry, UUID> {
+@ApplicationScoped
+public class WealthEntryRepository implements PanacheRepositoryBase<WealthEntry, UUID> {
 
-    List<WealthEntry> findAllByOrderByObservedOnAsc();
+    public List<WealthEntry> findAllByOrderByObservedOnAsc() {
+        return find("order by observedOn").list();
+    }
 }

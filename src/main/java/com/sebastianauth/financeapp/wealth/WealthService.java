@@ -1,15 +1,17 @@
 package com.sebastianauth.financeapp.wealth;
 
-import org.springframework.stereotype.Service;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import java.util.List;
 import java.util.Objects;
 
-@Service
+@ApplicationScoped
 public class WealthService {
 
     private final WealthEntryRepository repository;
 
+    @Inject
     public WealthService(WealthEntryRepository repository) {
         this.repository = repository;
     }

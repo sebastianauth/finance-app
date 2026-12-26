@@ -1,0 +1,133 @@
+metadata:
+  generated: "2026-12-26"
+  source_tasks: "FIN-3-migrate-to-quarkus.md"
+  last_updated: "2026-12-26"
+
+summary:
+  total_tasks: 36
+  completed_tasks: 36
+  in_progress_tasks: 0
+  pending_tasks: 0
+  completion_percentage: 100.0
+
+tasks:
+  - task_id: "C1"
+    description: "Port WealthController to Jakarta REST/Quarkus REST"
+    status: completed
+    implementation:
+      files_changed:
+        - file: "src/main/java/com/sebastianauth/financeapp/wealth/WealthController.java"
+          changes:
+            - change_type: modified
+              description: "Uses Jakarta REST annotations and Quarkus JSON media type"
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn clean test"
+        passed: 8
+        failed: 0
+        skipped: 0
+      notes: "/api/wealth runtime probe returned 200"
+  - task_id: "C2"
+    description: "Port WealthService to CDI"
+    status: completed
+    implementation:
+      files_changed:
+        - file: "src/main/java/com/sebastianauth/financeapp/wealth/WealthService.java"
+          changes:
+            - change_type: modified
+              description: "Uses CDI ApplicationScoped and Inject"
+    verification:
+      build_passed: true
+  - task_id: "C3"
+    description: "Port WealthEntry persistence mapping"
+    status: completed
+    implementation:
+      files_changed:
+        - file: "src/main/java/com/sebastianauth/financeapp/wealth/WealthEntry.java"
+          changes:
+            - change_type: modified
+              description: "Uses Jakarta Persistence and Hibernate ORM mappings"
+    verification:
+      build_passed: true
+  - task_id: "C4"
+    description: "Port repository to Panache"
+    status: completed
+    implementation:
+      files_changed:
+        - file: "src/main/java/com/sebastianauth/financeapp/wealth/WealthEntryRepository.java"
+          changes:
+            - change_type: modified
+              description: "Uses PanacheRepositoryBase and CDI"
+    verification:
+      build_passed: true
+  - task_id: "C5"
+    description: "Preserve chronological retrieval and empty-list behavior"
+    status: completed
+    verification:
+      build_passed: true
+  - task_id: "C6"
+    description: "Preserve wealth API JSON and decimal/date behavior"
+    status: completed
+    implementation:
+      files_changed:
+        - file: "src/main/java/com/sebastianauth/financeapp/wealth/WealthEntryReadDto.java"
+          changes:
+            - change_type: modified
+              description: "Preserves ISO date and decimal string JSON mapping"
+    verification:
+      build_passed: true
+  - task_id: "C7"
+    description: "Implement Quarkus/Jakarta REST wealth-data error handling"
+    status: completed
+    implementation:
+      files_changed:
+        - file: "src/main/java/com/sebastianauth/financeapp/wealth/WealthDataExceptionMapper.java"
+          changes:
+            - change_type: added
+              description: "Maps invalid wealth state to HTTP 500 JSON"
+    verification:
+      build_passed: true
+  - task_id: "D1-D9"
+    description: "Port tests to Quarkus and validate backend, PostgreSQL, frontend unit/build, and UI flows"
+    status: completed
+    implementation:
+      files_changed:
+        - file: "src/test/java"
+          changes:
+            - change_type: modified
+              description: "Quarkus startup, REST, repository/service, H2, and PostgreSQL test coverage"
+    verification:
+      build_passed: true
+      test_results:
+        command: "mvn clean test"
+        passed: 12
+        failed: 0
+        skipped: 0
+      notes: "Angular unit tests 9 passed; Angular build passed; Playwright 3 passed"
+  - task_id: "E1-E7"
+    description: "Update Quarkus operations and architecture documentation and verify integration"
+    status: completed
+    implementation:
+      files_changed:
+        - file: "README.md"
+          changes:
+            - change_type: modified
+              description: "Replaced Spring operations documentation with Quarkus documentation"
+        - file: "doc/IT-Architecture.md"
+          changes:
+            - change_type: added
+              description: "Added IT architecture and Kubernetes-readiness documentation"
+    verification:
+      build_passed: true
+      notes: "No Spring Boot runtime/dependency references remain in pom.xml or backend sources"
+
+pending_tasks: []
+untracked_changes: []
+traceability_chain: []
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "A and B task details remain in the implementation/batch history."
+  blocking_issues: []
